@@ -30,7 +30,15 @@
     background: var(--accent); color: white; border: none; border-radius: 4px;
     padding: 9px 12px; font-weight: 600; cursor: pointer;
   }
-  input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  input:focus-visible, button:focus-visible, a:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; z-index: 1000;
+    background: var(--accent); color: #fff; padding: 8px 14px;
+    border-radius: 4px; font-weight: 600; text-decoration: none;
+  }
+  .skip-link:focus { left: 12px; }
   #status { color: var(--muted); margin: 14px 0 22px; min-height: 1.5em; }
   .row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr); gap: 24px; }
   section { border-top: 2px solid var(--ink); padding: 16px; background: var(--panel); }
@@ -64,7 +72,8 @@
 </style>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main-content">Skip to dashboard</a>
+<main id="main-content">
   <header>
     <div><h1>Royale Training Dashboard</h1>
       <p>Recurrent PPO in a deterministic simulator</p></div>
@@ -75,7 +84,7 @@
     <div><dt>Trainable parameters</dt><dd id="parameters">—</dd></div>
     <div><dt>Completed training episodes</dt><dd id="episodes">—</dd></div>
   </dl>
-  <p id="status" role="status">Choose logs/progress.jsonl to load the evaluation results.</p>
+  <p id="status" role="status" aria-live="polite">Choose logs/progress.jsonl to load the evaluation results.</p>
   <div class="row">
     <div class="charts"><section aria-labelledby="history-title">
       <h2 id="history-title">Original training evaluation</h2>
@@ -91,8 +100,8 @@
       <h2 id="validation-title">Fine-tuning validation</h2>
       <p>Match scores give a win one point and a draw half a point.</p>
       <canvas id="validation" width="640" height="270" role="img" aria-label="Fine-tuning validation chart awaiting data"></canvas>
-      <div class="series-key"><span><i class="dot"></i>Built-in mirror</span><span><i class="dot holdout"></i>Held-out decks</span></div>
-      <p id="validation-status">Awaiting validation data.</p>
+      <div class="series-key"><span><i class="dot" aria-hidden="true"></i>Built-in mirror</span><span><i class="dot holdout" aria-hidden="true"></i>Held-out decks</span></div>
+      <p id="validation-status" aria-live="polite">Awaiting validation data.</p>
     </section></div>
     <section aria-labelledby="arena-title">
       <h2 id="arena-title">Card placements</h2>

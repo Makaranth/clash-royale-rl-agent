@@ -20,7 +20,7 @@
     --border: #26262A;
     --text-primary: #F5F5F5;
     --text-secondary: #A1A1A6;
-    --text-muted: #6E6E73;
+    --text-muted: #98989F;
     --blue-team: #4a9eff;
     --blue-team-dim: #2a5a99;
     --red-team: #ff5252;
@@ -52,6 +52,31 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+  }
+
+  /* Accessibility: skip link & keyboard focus ring */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 1000;
+    background: var(--blue-team);
+    color: #0B0B0C;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    left: 12px;
+  }
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--blue-team);
+    outline-offset: 2px;
   }
 
   /* Header */
@@ -631,59 +656,60 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#arenaPanel">Skip to replay arena</a>
 
 <!-- Drop zone (shown when no file loaded) -->
-<div class="drop-overlay" id="dropOverlay">
+<div class="drop-overlay" id="dropOverlay" role="region" aria-label="Load replay file">
   <div class="drop-box" id="dropBox">
-    <div class="drop-icon">🏰</div>
+    <div class="drop-icon" aria-hidden="true">🏰</div>
     <div class="drop-title">Clash Royale Replay Viewer</div>
     <div class="drop-subtitle">Drop a game log JSON file here, or click to browse</div>
-    <button class="file-input-btn" onclick="document.getElementById('fileInput').click()">Choose File</button>
-    <input type="file" id="fileInput" accept=".json">
+    <button type="button" class="file-input-btn" onclick="document.getElementById('fileInput').click()">Choose File</button>
+    <input type="file" id="fileInput" accept=".json" aria-label="Choose replay JSON file">
   </div>
 </div>
 
 <!-- Main UI (shown after file loaded) -->
-<div class="header">
+<header class="header">
   <div class="header-left">
-    <h1>🏰 Clash Royale Env — Replay Viewer</h1>
+    <h1><span aria-hidden="true">🏰</span> Clash Royale Env — Replay Viewer</h1>
     <span class="badge" id="fileNameBadge">No file</span>
     <span class="badge" id="demoMetaBadge" style="display:none"></span>
-    <span class="result-badge" id="resultBadge"></span>
+    <span class="result-badge" id="resultBadge" role="status" aria-live="polite"></span>
   </div>
-  <button class="file-input-btn" style="font-size:12px; padding:5px 14px;" onclick="document.getElementById('fileInput').click()">Load New</button>
-</div>
+  <button type="button" class="file-input-btn" style="font-size:12px; padding:5px 14px;" onclick="document.getElementById('fileInput').click()">Load New</button>
+</header>
 
-<div class="main-layout">
-  <aside class="sim-panel" id="simPanel" aria-hidden="true">
+<main class="main-layout">
+  <aside class="sim-panel" id="simPanel" aria-label="Simulation View" aria-hidden="true">
     <div class="sim-head">
       <span class="panel-title" style="margin:0">Simulation View</span>
-      <button class="sim-close" id="simClose" title="Close (T)">&#10005;</button>
+      <button type="button" class="sim-close" id="simClose" title="Close (T)" aria-label="Close Simulation View">&#10005;</button>
     </div>
     <div class="sim-body" id="simBody"></div>
   </aside>
-  <div class="arena-panel">
+  <section class="arena-panel" id="arenaPanel" aria-label="Battle arena">
     <div class="arena-row">
       <div class="gauge-panel">
         <div class="gauge-title">Agent Brain (Blue)</div>
-        <canvas id="gaugeCanvas" width="200" height="140"></canvas>
+        <canvas id="gaugeCanvas" width="200" height="140" role="img" aria-label="Agent value estimate gauge"></canvas>
         <div class="gauge-value" id="gaugeValueText">--</div>
         <div class="gauge-action" id="gaugeActionText">--</div>
       </div>
       <div class="canvas-wrapper">
-        <canvas id="gameCanvas"></canvas>
-        <div class="winner-overlay" id="winnerOverlay">
+        <canvas id="gameCanvas" role="img" aria-label="Clash Royale battle arena replay"></canvas>
+        <div class="winner-overlay" id="winnerOverlay" role="status" aria-live="polite">
           <div class="winner-card">
-            <div class="winner-icon" id="winnerIcon">🏆</div>
+            <div class="winner-icon" id="winnerIcon" aria-hidden="true">🏆</div>
             <div class="winner-title" id="winnerTitle">--</div>
             <div class="winner-subtitle" id="winnerSubtitle">--</div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="sidebar">
+  <aside class="sidebar" aria-label="Match telemetry and event log">
     <!-- Simulator demo setup. Hidden unless the replay carries demoMeta. -->
     <div class="panel" id="demoPanel" style="display:none">
       <div class="panel-title">Match Setup</div>
@@ -729,29 +755,29 @@
     <!-- Event Log -->
     <div class="panel event-log">
       <div class="panel-title">Event Log</div>
-      <div class="event-log-inner" id="eventLog"></div>
+      <div class="event-log-inner" id="eventLog" aria-live="polite"></div>
     </div>
-  </div>
+  </aside>
 
-</div>
+</main>
 
 <!-- Playback controls -->
-<div class="controls">
-  <button id="btnStepBack" title="Step Back">⏮</button>
-  <button id="btnPlayPause" title="Play/Pause">▶</button>
-  <button id="btnStepFwd" title="Step Forward">⏭</button>
+<footer class="controls" role="region" aria-label="Playback controls">
+  <button type="button" id="btnStepBack" title="Step Back" aria-label="Step back one tick">⏮</button>
+  <button type="button" id="btnPlayPause" title="Play/Pause" aria-label="Play or pause replay">▶</button>
+  <button type="button" id="btnStepFwd" title="Step Forward" aria-label="Step forward one tick">⏭</button>
   <div class="scrubber-container">
-    <input type="range" class="scrubber" id="scrubber" min="0" max="0" value="0">
+    <input type="range" class="scrubber" id="scrubber" min="0" max="0" value="0" aria-label="Replay timeline scrubber">
   </div>
-  <button id="btnSimView" class="sim-chip" style="display:none" title="Simulation View (T)">
+  <button type="button" id="btnSimView" class="sim-chip" style="display:none" title="Simulation View (T)" aria-label="Toggle Simulation View">
 <span id="simChipCount">Simulation View</span>
   </button>
-  <div class="tick-display" id="tickDisplay">Tick 0 / 0</div>
+  <div class="tick-display" id="tickDisplay" aria-live="off">Tick 0 / 0</div>
   <!-- Elixir phase. Hidden for a replay with no "elixirPhases" block rather
        than defaulting to x1: an old replay has no phase to show. -->
   <div class="elixir-phase" id="elixirPhase" style="display:none" title="Elixir generation rate">x1</div>
-  <span class="speed-label">Speed:</span>
-  <select class="speed-select" id="speedSelect">
+  <label class="speed-label" for="speedSelect">Speed:</label>
+  <select class="speed-select" id="speedSelect" aria-label="Playback speed">
     <option value="4">0.25x</option>
     <option value="2">0.5x</option>
     <option value="1" selected>1x</option>
@@ -759,7 +785,7 @@
     <option value="0.25">4x</option>
     <option value="0.125">8x</option>
   </select>
-</div>
+</footer>
 
 <script>
 // Legacy card data, kept in sync with include/core/CardRegistry.h (symbol,

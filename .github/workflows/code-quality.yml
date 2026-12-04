@@ -1,0 +1,45 @@
+name: Code Quality & Security
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "python_ai/**"
+      - "perception/**"
+      - "pyproject.toml"
+      - ".github/workflows/code-quality.yml"
+  pull_request:
+    paths:
+      - "python_ai/**"
+      - "perception/**"
+      - "pyproject.toml"
+      - ".github/workflows/code-quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-security:
+    name: Ruff & Bandit static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install static analysis tools
+        run: pip install ruff bandit
+
+      - name: Run Ruff lint checks
+        run: ruff check python_ai perception --exit-zero
+
+      - name: Run Bandit security scan
+        run: bandit -r python_ai perception -x perception/tests,python_ai/tests -ll --exit-zero

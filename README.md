@@ -2,7 +2,7 @@
 
 We trained an autonomous policy from random weights to play 2.6 Hog Cycle in a deterministic local simulator. MicroRoyaleNet combines a **CNN and 256-unit LSTM** with recurrent PPO. It has **1,899,992 trainable parameters** and consumes a **13,977-float observation**. All gameplay decisions run locally.
 
-[Evaluation guide](EVALUATION_GUIDE.md) · [Submission and artifacts](submission/README_SUBMISSION.md) · [Epoch 250 checkpoint](submission/checkpoints/epoch_250.pt)
+[Evaluation guide](EVALUATION_GUIDE.md) · [Final project report](FINAL_PROJECT_REPORT.md) · [Architecture](docs/ARCHITECTURE.md) · [Submission and artifacts](submission/README_SUBMISSION.md) · [Epoch 250 checkpoint](submission/checkpoints/epoch_250.pt)
 
 The original run completed **250 epochs, 1,250 PPO updates and 7,994 episodes** in about **four hours**. Epoch 250 won **50/50** fixed-protocol simulator matches, **49/50** in the separately executed greedy mirror suite, and **22/32** against the stronger heuristic. Its stage 3 diverse-deck screen yielded **4/48** wins. Multi-opponent fine-tuning remained active when this snapshot was prepared. The validation results report scores and sample sizes by checkpoint and deck. [Evaluation results](submission/README_SUBMISSION.md) · [Training and validation evidence](submission/evidence/dashboard_data.json)
 

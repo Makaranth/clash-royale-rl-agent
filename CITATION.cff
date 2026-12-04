@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Clash Royale RL Agent (PS-AI-02)"
+type: software
+authors:
+  - alias: "Makaranth"
+repository-code: "https://github.com/Makaranth/clash-royale-rl-agent"
+license: MIT
+keywords:
+  - reinforcement-learning
+  - ppo
+  - lstm
+  - clash-royale
+  - computer-vision
+  - cpp17
+references:
+  - type: software
+    title: "ClashRoyaleAi"
+    repository-code: "https://github.com/itzik123/ClashRoyaleAi"
+    license: MIT
+  - type: software
+    title: "ClashRoyaleBuildABot"
+    repository-code: "https://github.com/Pbatch/ClashRoyaleBuildABot"
+    license: MIT

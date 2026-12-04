@@ -16,7 +16,7 @@ PS-AI-02 asks for an autonomous policy trained locally from random weights with 
 On a fresh checkout, use Windows 11, Python 3.11, Git, and Visual Studio 2022 with **Desktop development with C++**. The setup script creates the separate training and perception environments and builds the Python extension. Use CPU for the demo.
 
 ```powershell
-git clone https://github.com/Dhaksith-S/clash-royale-rl-agent.git
+git clone https://github.com/Makaranth/clash-royale-rl-agent.git
 Set-Location .\clash-royale-rl-agent
 powershell -ExecutionPolicy Bypass -File .\tools\setup_dev_env.ps1 -SkipTests
 ```

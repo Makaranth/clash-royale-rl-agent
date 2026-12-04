@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <title>Clash Royale Env — Game Replay Viewer</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -1136,10 +1137,11 @@ function renderDemoMeta() {
     ['Seed', m.seed],
     ['Decisions', `${m.decisions} (${m.agent_plays} cards played)`],
   ];
+  const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   body.innerHTML = rows.map(([k, v]) =>
     `<div style="display:flex; gap:8px; margin-bottom:5px">` +
-    `<span style="min-width:62px; color:var(--text-muted); font-weight:600">${k}</span>` +
-    `<span style="flex:1; word-break:break-word">${v}</span></div>`).join('');
+    `<span style="min-width:62px; color:var(--text-muted); font-weight:600">${escapeHtml(k)}</span>` +
+    `<span style="flex:1; word-break:break-word">${escapeHtml(v)}</span></div>`).join('');
   panel.style.display = '';
   badge.textContent = `${m.kind || 'replay'} · ${m.checkpoint_name || ''} · ${m.opponent_name || ''}`;
   badge.title = m.note || '';
